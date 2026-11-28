@@ -1,0 +1,164 @@
+<?php
+
+session_start();
+
+if (!isset($_SESSION['user_id']) || $_SESSION['role'] !== 'technician') {
+    header("Location: login.html");
+    exit();
+}
+
+include 'db.php';
+
+$user_id = $_SESSION['user_id'];
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+
+    $request_id = $_POST['request_id'];
+    $action = $_POST['action'];
+
+    if ($action == "accept") {
+        $status = "accepted";
+    } else {
+        $status = "rejected";
+    }
+
+    $sql = "UPDATE service_requests
+            SET status = ?, technician_id = ?
+            WHERE request_id = ?
+            AND status = 'pending'
+            AND technician_id IS NULL";
+
+    $stmt = $conn->prepare($sql);
+    $stmt->bind_param("sii", $status, $user_id, $request_id);
+    $stmt->execute();
+
+    header("Location: tecnician_dashboad.php");
+    exit();
+}
+
+$sql = "SELECT * FROM users WHERE id = ? AND role = 'technician'";
+
+$stmt = $conn->prepare($sql);
+$stmt->bind_param("i", $user_id);
+$stmt->execute();
+
+$result = $stmt->get_result();
+
+$technician = $result->fetch_assoc();
+// Get Customer Service Requests
+
+$sql = "SELECT service_requests.*, users.name AS customer_name
+        FROM service_requests
+        JOIN users
+        ON service_requests.customer_id = users.id
+        WHERE service_requests.service_category = ?
+        AND service_requests.status = 'pending'
+        AND service_requests.technician_id IS NULL";
+
+$stmt2 = $conn->prepare($sql);
+
+$stmt2->bind_param("s", $technician['service_category']);
+
+$stmt2->execute();
+
+$requests = $stmt2->get_result();
+
+?>
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Technician Dashboard - SmartFix</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="technician-dashboard">
+	<a href="logout.php" class="logout-btn">Logout</a>
+
+
+    <h1>Technician Dashboard</h1>
+    <p>Welcome to SmartFix!</p>
+
+    <!-- Technician Profile -->
+    <div class="tech-profile">
+        <h2>My Profile</h2>
+        <p>Name: <?php echo $technician['name']; ?></p>
+		<p>Service Category: <?php echo $technician['service_category']; ?></p>
+		<p>Service Area: <?php echo $technician['service_area']; ?></p>
+		<p>Verification Status: <?php echo $technician['verification_status']; ?></p>
+    </div>
+
+    <!-- Service Requests -->
+    <h2>Customer Service Requests</h2>
+
+    <?php
+
+if ($requests->num_rows > 0) {
+
+    while ($row = $requests->fetch_assoc()) {
+
+?>
+
+    <div class="request-card">
+
+        <h3>Request <?php echo $row['request_id']; ?></h3>
+
+        <p><strong>Customer:</strong>
+            <?php echo $row['customer_name']; ?>
+        </p>
+
+        <p><strong>Service:</strong>
+            <?php echo $row['service_category']; ?>
+        </p>
+
+        <p><strong>Problem:</strong>
+            <?php echo $row['problem_description']; ?>
+        </p>
+
+        <p><strong>Location:</strong>
+            <?php echo $row['location']; ?>
+        </p>
+
+        <p><strong>Status:</strong>
+            <?php echo $row['status']; ?>
+        </p>
+
+        <form method="POST" action="">
+
+    <input type="hidden" name="request_id"
+           value="<?php echo $row['request_id']; ?>">
+
+    <button type="submit" name="action"
+            value="accept" class="accept-btn">
+        Accept
+    </button>
+
+    <button type="submit" name="action"
+            value="reject" class="reject-btn">
+        Reject
+    </button>
+
+</form>
+
+    </div>
+
+<?php
+
+    }
+
+} else {
+
+    echo "<p>No pending service requests.</p>";
+
+}
+
+?>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

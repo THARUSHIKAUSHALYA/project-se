@@ -7,55 +7,90 @@
 	<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 </head>
 <body class="find-tech">
-	<h1> Find a Technician</h1>
-	<p>Select a Service Category</p>
-		<div class ="sercive-catergory">
-			<div class="Category" onclick="selectCategory(this)">
-				<div>⚡</div>
-				<h3>Electrical</h3>
-			</div>
-			<div class ="Category" onclick="selectCategory(this)">
-				<div>🚰</div>
-				<h3>Plumbing</h3>
-			</div>
-			<div class="Category" onclick="selectCategory(this)">
-				<div>❄️</div>
-				<h3>AC Repair</h3>
-			</div>
-			<div class="Category" onclick="selectCategory(this)">
-				<div>🔌</div>
-				<h3>Appliance Repair</h3>
-			</div>
-			<div class="Category" onclick="selectCategory(this)">
-				<div>🪚</div>
-				<h3>Carpentry</h3>
-			</div>
-			<div class="Category" onclick="selectCategory(this)">
-				<div>🎨</div>
-				<h3>painting</h3>
-			</div>
-			<div class="Category" onclick="selectCategory(this)">
-				<div>🧱</div>
-				<h3>Masonry</h3>
-			</div>
-			<div class="Category" onclick="selectCategory(this)">
-				<div>📹</div>
-				<h3>CCTV & Security</h3>
-			</div>
-		</div>
-		
-		<p>Describe the Problem</p>
-		<textarea id="problem" placeholder="Describe your problem"></textarea>
-		
-		<p>Select Location</p>
-		<div id="map"></div>
-		<input type="text" id="location" placeholder="Select location on map" readonly>
-		<button class="location" onclick="getLocation()">Use My Location</button>
-		
-		
-		<button class="find-btn" onclick="findtech()">Find Technician</button>
 
-	<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-		<script src="script.js"></script>
+    <form id="requestForm" action="submit_request.php" method="POST">
+
+        <h1>Find a Technician</h1>
+
+        <p>Select a Service Category</p>
+
+        <div class="sercive-catergory">
+
+    <label class="Category" onclick="selectCategory(this)">
+        <input type="radio" name="category" value="Electrical" required>
+        ⚡
+        <h3>Electrical</h3>
+    </label>
+
+    <label class="Category" onclick="selectCategory(this)">
+        <input type="radio" name="category" value="Plumbing">
+        🚰
+        <h3>Plumbing</h3>
+    </label>
+
+    <label class="Category" onclick="selectCategory(this)">
+        <input type="radio" name="category" value="AC Repair">
+        ❄️
+        <h3>AC Repair</h3>
+    </label>
+
+    <label class="Category" onclick="selectCategory(this)">
+        <input type="radio" name="category" value="Appliance Repair">
+        🔌
+        <h3>Appliance Repair</h3>
+    </label>
+
+    <label class="Category" onclick="selectCategory(this)">
+        <input type="radio" name="category" value="Carpentry">
+        🪚
+        <h3>Carpentry</h3>
+    </label>
+
+    <label class="Category" onclick="selectCategory(this)">
+        <input type="radio" name="category" value="Painting">
+        🎨
+        <h3>Painting</h3>
+    </label>
+
+    <label class="Category" onclick="selectCategory(this)">
+        <input type="radio" name="category" value="Masonry">
+        🧱
+        <h3>Masonry</h3>
+    </label>
+
+    <label class="Category" onclick="selectCategory(this)">
+        <input type="radio" name="category" value="CCTV & Security">
+        📹
+        <h3>CCTV & Security</h3>
+    </label>
+
+</div>
+        <!--<input type="hidden" id="category" name="category"> -->
+
+        <p>Describe the Problem</p>
+
+        <textarea id="problem" name="problem"
+            placeholder="Describe your problem"></textarea>
+
+        <p>Select Location</p>
+
+        <div id="map"></div>
+
+        <input type="text" id="location" name="location"
+            placeholder="Select location on map" readonly>
+
+        <button type="button" class="location" onclick="getLocation()">
+            Use My Location
+        </button>
+
+        <button type="submit" class="find-btn">
+    Find Technician
+</button>
+
+    </form>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="script.js"></script>
+
 </body>
 </html>

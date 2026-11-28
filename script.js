@@ -3,26 +3,31 @@ function findTechnician() {
     alert("Technician search feature will be available soon.");
 
 }
-/*login*/
-function loginUser(event) {
 
-    event.preventDefault();
+/* register*/
 
-    let email = document.getElementById("email").value;
-    let password = document.getElementById("password").value;
+// Show technician fields
 
-    if (email === "" || password === "") {
+let roleSelect = document.getElementById("role");
 
-        alert("Please enter email and password.");
+if (roleSelect) {
 
-        return;
-    }
+    roleSelect.addEventListener("change", function() {
 
-    alert("Login successful!");
-	window.location.href = "customer-dashboard.html";
+        let technicianFields =
+            document.getElementById("technicianFields");
+
+        if (this.value === "technician") {
+            technicianFields.style.display = "block";
+        }
+        else {
+            technicianFields.style.display = "none";
+        }
+
+    });
 
 }
-/* register*/
+
 function registerUser(event) {
 
     event.preventDefault();
@@ -53,6 +58,11 @@ function registerUser(event) {
 
     alert("Registration successful!");
 
+	document.querySelector("form").reset();
+
+	document.getElementById("technicianFields").style.display = "none";
+	
+
 
     console.log("Name:", name);
     console.log("Email:", email);
@@ -74,10 +84,20 @@ function emergencyRequest() {
 }
 
 /*find technician*/
-function selectCategory(card){
-	document.querySelector(".selected") //find selected card
-	?.classList.remove("selected"); //remove selected 
-	card.classList.add("selected"); //select click card
+function selectCategory(card) {
+
+    document.querySelector(".selected")
+    ?.classList.remove("selected");
+
+    card.classList.add("selected");
+
+    let radio = card.querySelector('input[type="radio"]');
+
+    radio.checked = true;
+
+    selectedCategory = radio.value;
+
+    console.log("Selected Category:", selectedCategory);
 }
 /*location*/
 if (document.getElementById("map")) {
