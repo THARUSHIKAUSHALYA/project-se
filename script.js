@@ -154,3 +154,33 @@ function verifyTechnician() {
 function rejectTechnician() {
     alert("Technician verification rejected!");
 }
+
+/*tecnician dashboard location*/
+document.querySelectorAll(".customer-map").forEach(function(mapElement) {
+
+    let location = mapElement.dataset.location;
+    let coordinates = location.split(",");
+
+    let latitude = parseFloat(coordinates[0]);
+    let longitude = parseFloat(coordinates[1]);
+
+    if (!isNaN(latitude) && !isNaN(longitude)) {
+
+        let map = L.map(mapElement.id).setView(
+            [latitude, longitude],
+            15
+        );
+
+        L.tileLayer(
+            "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+            {
+                attribution: "&copy; OpenStreetMap contributors"
+            }
+        ).addTo(map);
+
+        L.marker([latitude, longitude])
+            .addTo(map)
+            .bindPopup("Customer Location")
+            .openPopup();
+    }
+});

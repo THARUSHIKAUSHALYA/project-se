@@ -35,15 +35,18 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $_SESSION['name'] = $user['name'];
             $_SESSION['role'] = $user['role'];
 
-            if ($user['role'] == "customer") {
-                header("Location: customer-dashboard.html");
-                exit();
-            }
+            $role = $user['role'];
+			
+			if ($role == "admin") {
+				header("Location: addmin_dashboard.php");
+			} elseif ($role == "customer") {
+				header("Location: customer-dashboard.html");
+			} else {
+				header("Location: tecnician_dashboad.php");
+			}
 
-            if ($user['role'] == "technician") {
-                header("Location: tecnician_dashboad.php");
-                exit();
-            }
+			exit();
+
 
         } else {
             echo "Incorrect password.";

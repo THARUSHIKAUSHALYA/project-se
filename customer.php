@@ -39,6 +39,24 @@ $requests = $stmt->get_result();
     if ($requests->num_rows > 0) {
 
         while ($row = $requests->fetch_assoc()) {
+			$technician = null;
+
+			if ($row['status'] == 'accepted' && !empty($row['technician_id'])) {
+
+				$sql2 = "SELECT name, phone, email, service_category, service_area
+						 FROM users
+						 WHERE id = ? AND role = 'technician'";
+
+				$stmt2 = $conn->prepare($sql2);
+
+				$stmt2->bind_param("i", $row['technician_id']);
+
+				$stmt2->execute();
+
+				$result2 = $stmt2->get_result();
+
+				$technician = $result2->fetch_assoc();
+			}
     ?>
 
         <div class="request-card">
@@ -52,6 +70,42 @@ $requests = $stmt->get_result();
             <p>Location: <?php echo $row['location']; ?></p>
 
             <p>Status: <?php echo $row['status']; ?></p>
+			
+				<?php if ($row['status'] == 'accepted' && $technician) { ?>
+
+					<div class="technician-details">
+
+						<h3>Assigned Technician</h3>
+
+						<p>
+							Name:
+							<?php echo htmlspecialchars($technician['name']); ?>
+						</p>
+
+						<p>
+							Phone:
+							<?php echo htmlspecialchars($technician['phone']); ?>
+						</p>
+
+						<p>
+							Email:
+							<?php echo htmlspecialchars($technician['email']); ?>
+						</p>
+
+						<p>
+							Service:
+							<?php echo htmlspecialchars($technician['service_category']); ?>
+						</p>
+
+						<p>
+							Service Area:
+							<?php echo htmlspecialchars($technician['service_area']); ?>
+						</p>
+
+					</div>
+
+				<?php } ?>
+
 
         </div>
 

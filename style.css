@@ -808,3 +808,22 @@ footer {
 .reject-btn {
     background-color: #D93636;
 }
+/* Customer location map */
+.customer-map {
+    height: 250px;
+    width: 100%;
+    margin-top: 10px;
+    border-radius: 10px;
+}
+/*my booking tecnician details*/
+.technician-details {
+    background: #EFFFFD;
+    border: 1px solid #7FEDDF;
+    padding: 15px;
+    margin-top: 15px;
+    border-radius: 10px;
+}
+
+.technician-details h3 {
+    color: #005F7B;
+}

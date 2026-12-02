@@ -44,19 +44,42 @@ $stmt->execute();
 $result = $stmt->get_result();
 
 $technician = $result->fetch_assoc();
-// Get Customer Service Requests
+
+
+ // Get Customer Service Requests
 
 $sql = "SELECT service_requests.*, users.name AS customer_name
         FROM service_requests
         JOIN users
         ON service_requests.customer_id = users.id
         WHERE service_requests.service_category = ?
+        AND service_requests.service_area = ?
         AND service_requests.status = 'pending'
         AND service_requests.technician_id IS NULL";
 
 $stmt2 = $conn->prepare($sql);
 
-$stmt2->bind_param("s", $technician['service_category']);
+$stmt2->bind_param(
+    "ss",
+    $technician['service_category'],
+    $technician['service_area']
+);
+
+$stmt2->execute();
+
+$requests = $stmt2->get_result();
+
+
+
+$stmt2 = $conn->prepare($sql);
+
+
+$stmt2->bind_param(
+    "ss",
+    $technician['service_category'],
+    $technician['service_area']
+);
+
 
 $stmt2->execute();
 
@@ -74,6 +97,12 @@ $requests = $stmt2->get_result();
     <title>Technician Dashboard - SmartFix</title>
 
     <link rel="stylesheet" href="style.css">
+	<!-- Leaflet Map CSS -->
+	<link rel="stylesheet"
+		  href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+	<!-- Leaflet Map JavaScript -->
+	<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 </head>
 
 <body class="technician-dashboard">
@@ -122,6 +151,21 @@ if ($requests->num_rows > 0) {
         <p><strong>Location:</strong>
             <?php echo $row['location']; ?>
         </p>
+		
+		<p><strong>Service Area:</strong>
+			<?php echo $row['service_area']; ?>
+		</p>
+
+		<p><strong>Exact Address:</strong>
+			<?php echo $row['exact_address']; ?>
+		</p>
+		
+		<p><strong>Customer Location on Map:</strong></p>
+
+		<div class="customer-map"
+			 id="map-<?php echo $row['request_id']; ?>"
+			 data-location="<?php echo htmlspecialchars($row['location']); ?>">
+		</div>
 
         <p><strong>Status:</strong>
             <?php echo $row['status']; ?>
@@ -159,6 +203,12 @@ if ($requests->num_rows > 0) {
 ?>
 
     <script src="script.js"></script>
+	
+	
+<script>
+
+</script>
+
 
 </body>
 </html>

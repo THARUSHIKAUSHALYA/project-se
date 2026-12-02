@@ -72,20 +72,39 @@
         <textarea id="problem" name="problem"
             placeholder="Describe your problem"></textarea>
 
-        <p>Select Location</p>
+        
+		<p>Select Service Area</p>
 
-        <div id="map"></div>
+		<select id="service_area" name="service_area" required>
+			<option value="">Select your area</option>
+			<option value="kandy">Kandy</option>
+			<option value="colombo">Colombo</option>
+			<option value="gampaha">Gampaha</option>
+			<option value="matale">Matale</option>
+			<option value="kurunegala">Kurunegala</option>
+			<option value="vavuniya">Vavuniya</option>
+		</select>
 
-        <input type="text" id="location" name="location"
-            placeholder="Select location on map" readonly>
+		<p>Enter Your Exact Address</p>
 
-        <button type="button" class="location" onclick="getLocation()">
-            Use My Location
-        </button>
+		<input type="text" id="exact_address" name="exact_address"
+			placeholder="Enter your house or street address" required>
+
+		<p>Select Exact Location on Map</p>
+
+		<div id="map"></div>
+
+		<input type="text" id="location" name="location"
+			placeholder="Select location on map" readonly required>
+
+		<button type="button" class="location" onclick="getLocation()">
+			Use My Location
+		</button>
+
 
         <button type="submit" class="find-btn">
-    Find Technician
-</button>
+			Find Technician
+		</button>
 
     </form>
 

@@ -1,16 +1,20 @@
 
+
 <?php
+session_start();
+
+// Check Admin Login
+if (!isset($_SESSION['user_id']) ||
+    $_SESSION['role'] !== 'admin') {
+
+    header("Location: login.html");
+    exit();
+}
 
 include 'db.php';
 
-$sql = "SELECT * FROM users
-        WHERE role = 'technician'
-        AND verification_status = 'pending'";
-
-$result = $conn->query($sql);
-
 if (isset($_POST['action']) &&
-    in_array($_POST['action'], ['verify', 'reject']))  {
+    in_array($_POST['action'], ['verify', 'reject'])) {
 
     $id = $_POST['technician_id'];
     $action = $_POST['action'];
@@ -33,7 +37,15 @@ if (isset($_POST['action']) &&
         exit();
     }
 }
+
+// Get pending technicians
+$sql = "SELECT * FROM users
+        WHERE role = 'technician'
+        AND verification_status = 'pending'";
+
+$result = $conn->query($sql);
 ?>
+
 
 <!DOCTYPE html>
 <html>
@@ -47,6 +59,8 @@ if (isset($_POST['action']) &&
 </head>
 
 <body class="admin-dashboard">
+
+	<a href="logout.php" class="logout-btn">Logout</a>
 
     <h1>Admin Dashboard</h1>
     <p>Welcome to SmartFix Admin Panel!</p>
