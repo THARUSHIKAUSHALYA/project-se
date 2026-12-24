@@ -40,11 +40,17 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $exact_address
     );
 
-    if ($stmt->execute()) {
-        echo "Service request submitted successfully!";
-    } else {
-        echo "Error: " . $stmt->error;
-    }
+//not send the duplicate request
+   if ($stmt->execute()) {
+
+    $_SESSION['success_message'] = "Service request submitted successfully!";
+
+    header("Location: find-technician.php");
+    exit();
+
+} else {
+    echo "Error: " . $stmt->error;
+}
 
     $stmt->close();
     $conn->close();

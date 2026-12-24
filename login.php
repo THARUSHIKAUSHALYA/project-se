@@ -40,7 +40,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 			if ($role == "admin") {
 				header("Location: addmin_dashboard.php");
 			} elseif ($role == "customer") {
-				header("Location: customer-dashboard.html");
+				header("Location: customer-dashboard.php");
 			} else {
 				header("Location: tecnician_dashboad.php");
 			}

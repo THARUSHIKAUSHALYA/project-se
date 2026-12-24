@@ -113,6 +113,55 @@ if (document.getElementById("map")) {
 	
 	//location Select
 	 let marker;
+	 
+	 // Location Search
+window.searchLocation = async function() {
+
+    let query = document.getElementById("locationSearch").value.trim();
+
+    if (query === "") {
+        alert("Please enter a location");
+        return;
+    }
+
+    try {
+
+        let url = "https://nominatim.openstreetmap.org/search?format=jsonv2&q="
+                  + encodeURIComponent(query)
+                  + "&limit=1&countrycodes=lk";
+
+        let response = await fetch(url);
+        let results = await response.json();
+
+        if (results.length === 0) {
+            alert("Location not found. Try another location.");
+            return;
+        }
+
+        let place = results[0];
+
+        let lat = parseFloat(place.lat);
+        let lng = parseFloat(place.lon);
+
+        map.setView([lat, lng], 16);
+
+        if (marker) {
+            map.removeLayer(marker);
+        }
+
+        marker = L.marker([lat, lng]).addTo(map);
+
+        marker.bindPopup(place.display_name).openPopup();
+
+        document.getElementById("location").value =
+            lat.toFixed(6) + ", " + lng.toFixed(6);
+
+    } catch (error) {
+
+        alert("Unable to search location. Please try again.");
+
+    }
+};
 
     map.on("click", function(e) {
 
