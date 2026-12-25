@@ -1,9 +1,11 @@
-FROM php:8.2-apache
+FROM dunglas/frankenphp:1-php8.4-alpine
 
-RUN docker-php-ext-install mysqli pdo pdo_mysql
+WORKDIR /app
 
-COPY . /var/www/html/
+RUN docker-php-ext-install mysqli pdo_mysql
 
-RUN chown -R www-data:www-data /var/www/html/
+COPY . /app/
 
-EXPOSE 80
+ENV PORT=80
+
+CMD ["frankenphp", "run", "--config", "/etc/caddy/Caddyfile"]
