@@ -9,6 +9,20 @@ if (
     header("Location: login.html");
     exit();
 }
+
+include 'db.php';
+
+$user_id = $_SESSION['user_id'];
+
+$sql = "SELECT name FROM users WHERE id = ?";
+$stmt = $conn->prepare($sql);
+$stmt->bind_param("i", $user_id);
+$stmt->execute();
+
+$result = $stmt->get_result();
+$user = $result->fetch_assoc();
+
+$customer_name = $user['name'];
 ?>
 <html lang="en">
 
@@ -23,21 +37,70 @@ if (
 
 <body>
 
-    <!-- Navigation Bar -->
-    <nav class="navbar">
+   
 
-        <div class="logo">
-            SmartFix
-        </div>
+	<!-- Navigation Bar -->
 
-        <div class="nav-links">
-            <a href="index.html">Home</a>
-            <a href="customer-dashboard.html">Dashboard</a>
-            <a href="find-technician.php">Find Technician</a>
-           <a href="logout.php">Logout</a>
-        </div>
+	<nav class="navbar">
 
-    </nav>
+		<div class="logo">
+			SmartFix
+		</div>
+
+		<div class="nav-links">
+
+			<a href="index.html">Home</a>
+
+			<a href="customer-dashboard.php">Dashboard</a>
+
+			<a href="find-technician.php">Find Technician</a>
+
+		</div>
+
+		<!-- Customer Profile -->
+
+		<div class="profile-area">
+
+			<details class="profile-dropdown">
+
+				<summary class="profile-button">
+
+					<span class="profile-icon">
+						👤
+					</span>
+
+					<span class="profile-name">
+						<?php echo htmlspecialchars($customer_name); ?>
+					</span>
+
+					<span>⌄</span>
+
+				</summary>
+
+				<div class="profile-menu">
+
+					<p class="profile-welcome">
+						<?php echo htmlspecialchars($customer_name); ?>
+					</p>
+
+					<p class="profile-role">
+						Customer Account
+					</p>
+
+					<hr>
+
+					<a href="logout.php" class="profile-logout">
+						Logout
+					</a>
+
+				</div>
+
+			</details>
+
+		</div>
+
+	</nav>
+
 
 
     <!-- Dashboard Header -->
@@ -110,11 +173,9 @@ if (
                     View your previous repair and service details.
                 </p>
 
-                <button
-                    class="dashboard-button"
-                    onclick="showMessage('Service History')">
-                    View History
-                </button>
+				<a href="service-history.php" class="dashboard-button">
+					View History
+				</a>
 
             </div>
 
@@ -132,11 +193,13 @@ if (
                     View and manage your technician reviews.
                 </p>
 
-                <button
-                    class="dashboard-button"
-                    onclick="showMessage('My Reviews')">
-                    View Reviews
-                </button>
+				<a href="my-reviews.php" class="dashboard-button">
+					View Reviews
+				</a>
+
+				<a href="write-review.php" class="dashboard-button">
+					Write a Review
+				</a>
 
             </div>
 
